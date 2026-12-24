@@ -1,0 +1,16 @@
+# Cost estimate
+According to [AWS Amplify pricing and limits](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html), Basic costs USD 0 per month and includes five vCPU-hours covering compute and builds, with database storage up to 2 GB-months across the account and 1 GB-month per branch. Verify current limits, remaining account usage, permissions and plan availability before any preview. Limits can interrupt judging.
+
+Illustration for 200 ten-minute visits at 25-second refresh intervals plus 20 actions each gives about 8,800 requests. At an assumed 0.1 CPU second per request this consumes about 0.24 vCPU-hours before builds and other traffic. This is an estimate, not a load measurement. Target USD 0 within Basic. Do not enable upgrades or overages. No separate AWS geocoder, scheduler, SMS or object storage provisioned. Real verification and transaction fees are outside this estimate.
+
+No cloud deployment was created here. Billing was inaccessible, so actual AWS account cost is unknown. Replace assumptions with preview and production usage before submission.
+
+## Preview preflight • 2026-12-24 UTC
+The new account reported FREE and ACTIVE through AWS Free Tier. This account status is separate from the Amplify plan. The region had no existing Amplify Gen 3 apps and zero CloudWatch log groups. Service Quotas reported 25 apps, five backends, two environments per app and three simultaneous deployments. One preview fits those limits. Basic also includes 400 GB-hours of compute memory, one million CDN requests, 100 GB of data transfer and 100 BCU-hours per backend. CloudWatch logs are metered separately with 5 GB of free monthly usage. Leave optional log delivery off and use the managed domain. No paid upgrades, overages or separate resources are authorized.
+
+## After preview deployment • 2026-12-24 UTC
+This supersedes the initial local-only estimate. AWS Free Tier returned FREE / ACTIVE before and after deployment. The account plan expires June 24, 2027 or earlier if credits run out. The Amplify CLI does not expose the separate plan tier or account-wide allowance balance. No paid upgrade, overage setting, custom domain or separately billed integration was requested. Estimated incremental charge is USD 0. No settled bill has been verified.
+
+The preview initially reported database log delivery enabled. Set database and access delivery to CloudWatch to zero and verified both disabled. This limits database diagnostics. No S3 or firewall log destination was configured. The regional log storage reading was zero bytes at the post-deployment check, which does not measure ingestion or total cost. Runtime and build logs may still count against shared usage. The demo pauses background polling after two minutes of inactivity. Review the Amplify console usage before wider distribution.
+
+An active conversation checks for changes at 2.5-second intervals, about 24 requests per minute in addition to the general refresh. Hidden tabs skip checks. After two minutes without interaction the thread pauses. Attachments are capped at eight per gig and 96 KiB each. These limits reduce usage but do not impose an account-wide cap. No extra AWS services are provisioned for chat, storage or settlements.

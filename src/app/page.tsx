@@ -1,0 +1,335 @@
+"use client";
+import { useEffect, useRef, useState, useEffectEvent } from "react";
+import {
+  X,
+  MessagesSquare,
+  WalletCards,
+  UserRound,
+  ArrowLeftRight,
+  BriefcaseBusiness,
+  Compass,
+  ClipboardList,
+} from "lucide-react";
+import { brand, Person, View } from "../model";
+import { call, Send } from "../client";
+import { Notifications } from "../notifications";
+import Discover from "../discover";
+import { Account, Book, Profile } from "../forms";
+import { Inbox } from "../chat";
+import { Wallet } from "../wallet";
+import { Gigs, Work } from "../studio";
+export default function Page() {
+  const [thread, select] = useState(""),
+    [proof, evidence] = useState(false);
+  const [v, update] = useState<View>(),
+    [tab, show] = useState("Explore"),
+    [modal, set] = useState(""),
+    [selected, pick] = useState<Person>(),
+    [now, tick] = useState(0),
+    [error, warn] = useState(""),
+    [loading, wait] = useState(false);
+  const [revision, resetFilters] = useState(0);
+  const sample = useRef(false);
+  const dialog = useRef<HTMLDialogElement>(null),
+    lock = useRef(false);
+  function go(page: string) {
+    show(page);
+    if (page !== "Messages") {
+      select("");
+      evidence(false);
+    }
+    set("");
+    window.scrollTo(0, 0);
+  }
+  async function run(action: string, as: string, id?: string, data?: unknown) {
+    if (lock.current) {
+      if (action !== "Read") warn("Still syncing. Try again in a moment.");
+      return;
+    }
+    lock.current = true;
+    if (action !== "Read") wait(true);
+    try {
+      const result = await call({
+        action,
+        as,
+        id,
+        data,
+        demoOnly: sample.current,
+      });
+      if (result.checkout) {
+        location.assign(result.checkout);
+        return;
+      }
+      if (action === "Logout") {
+        location.reload();
+        return;
+      }
+      update(result);
+      tick(result.now);
+      warn("");
+      sessionStorage.setItem("actor", result.demo ? as : "buyer");
+      if (action !== "Read") {
+        set("");
+        if (action === "Book") go("My gigs");
+        if (action === "Withdraw") go("Wallet");
+      }
+    } catch (e) {
+      warn((e as Error).message);
+    } finally {
+      wait(false);
+      lock.current = false;
+    }
+  }
+  const send: Send = (action, id, data) =>
+    run(action, v?.demo ? v.me : "buyer", id, data);
+  const refresh = useEffectEvent(() =>
+    run("Read", sessionStorage.getItem("actor") || "buyer"),
+  );
+  useEffect(() => {
+    const read = () => refresh();
+    void read();
+    if (location.search.includes("token="))
+      queueMicrotask(() => set("Account"));
+    // Avoid holding an idle Amplify backend awake for abandoned demo tabs.
+    const idleMs = 120_000;
+    let lastActivity = performance.now();
+    const active = () => {
+      lastActivity = performance.now();
+    };
+    const resume = () => {
+      if (document.hidden) return;
+      active();
+      void read();
+    };
+    const timer = setInterval(() => {
+      if (!document.hidden && performance.now() - lastActivity < idleMs)
+        void read();
+    }, 25000);
+    const events = ["pointerdown", "keydown", "scroll"];
+    for (const event of events)
+      document.addEventListener(event, active, { passive: true });
+    document.addEventListener("visibilitychange", resume);
+    return () => {
+      clearInterval(timer);
+      for (const event of events) document.removeEventListener(event, active);
+      document.removeEventListener("visibilitychange", resume);
+    };
+  }, []);
+  useEffect(() => {
+    if (!v) return;
+    const start = performance.now();
+    const timer = setInterval(
+      () => tick(v.now + Math.floor(performance.now() - start)),
+      1000,
+    );
+    return () => clearInterval(timer);
+  }, [v]);
+  useEffect(() => {
+    if (modal && !dialog.current?.open) {
+      dialog.current?.showModal();
+      dialog.current?.scrollTo(0, 0);
+    } else if (!modal) dialog.current?.close();
+  }, [modal, v]);
+  useEffect(() => {
+    if (error && modal) dialog.current?.scrollTo(0, 0);
+  }, [error, modal]);
+  const alert = error && (
+    <div role="alert">
+      {error} <button onClick={() => send("Read")}>Refresh</button>{" "}
+      <button onClick={() => send("Logout")}>Sign out</button>
+    </div>
+  );
+  if (!v)
+    return (
+      <main>
+        {alert || <div className="skeleton">Loading {brand.name}…</div>}
+      </main>
+    );
+  const me = v.people.find((p) => p.id === v.me)!;
+
+  const unread = v.jobs.reduce(
+    (n, g) => n + (v.prefs.muted.includes(g.id) ? 0 : g.chat?.unread || 0),
+    0,
+  );
+  function jump(id: string) {
+    if (id.startsWith("chat:")) return openChat(id.slice(5));
+    resetFilters((r) => r + 1);
+    go(id ? "My gigs" : "Work");
+    if (id)
+      requestAnimationFrame(() => {
+        const el = document.getElementById("gig-" + id);
+        el?.focus({ preventScroll: true });
+        el?.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
+  }
+  function openChat(id: string, withProof = false) {
+    select(id);
+    evidence(withProof);
+    go("Messages");
+  }
+  function switchMarket(demo: boolean) {
+    if (lock.current) return;
+    sample.current = demo;
+    go("Explore");
+    void run("Read", "buyer");
+  }
+  function switchTo(id: string) {
+    void run("Read", id);
+    go("My gigs");
+  }
+  return (
+    <>
+      <header>
+        <div className="wrap">
+          <button className="logo" onClick={() => go("Explore")}>
+            <span>✳</span>
+            {brand.name}
+          </button>
+          <nav>
+            {["Explore", "My gigs", "Messages", "Wallet", "Work"].map(
+              (s, i) => {
+                const Icon = [
+                  Compass,
+                  ClipboardList,
+                  MessagesSquare,
+                  WalletCards,
+                  BriefcaseBusiness,
+                ][i];
+                return (
+                  <button
+                    aria-label={s}
+                    key={s}
+                    aria-pressed={tab === s}
+                    onClick={() => go(s)}
+                  >
+                    <Icon size={18} />
+                    {s}
+                    {s === "Messages" && unread > 0 && (
+                      <b className="count">{unread}</b>
+                    )}
+                  </button>
+                );
+              },
+            )}
+          </nav>
+          <div className="row">
+            <Notifications key={v.me} v={v} now={now} jump={jump} />
+            {v.returnToMember ? (
+              <button
+                className="account back"
+                onClick={() => switchMarket(false)}
+              >
+                Back to account
+              </button>
+            ) : (
+              <button className="account" onClick={() => set("Account")}>
+                <UserRound size={17} />
+                {v.demo ? "Sign in" : me.name}
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+      <main className="wrap">
+        <div className="demo">
+          <span>
+            {v.demo ? "Interactive demo" : "Sandbox"} · Simulated ID & payments
+          </span>
+          {!v.demo && (
+            <button className="try" onClick={() => switchMarket(true)}>
+              Try the interactive demo →
+            </button>
+          )}
+          {v.demo && (
+            <label>
+              <ArrowLeftRight size={14} />
+              <select
+                aria-label="Demo role"
+                value={me.id}
+                onChange={(e) => switchTo(e.target.value)}
+              >
+                {v.people.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.id === "buyer" ? "Customer" : "Worker"} · {p.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+        {!modal && alert}
+        {tab === "Explore" ? (
+          <Discover
+            key={me.id}
+            v={v}
+            now={now}
+            open={(p) => {
+              pick(p);
+              set("Book");
+            }}
+          />
+        ) : tab === "Messages" ? (
+          <Inbox
+            v={v}
+            id={thread}
+            select={(id) => openChat(id)}
+            send={send}
+            jump={jump}
+            refresh={() => void send("Read")}
+            evidence={proof}
+          />
+        ) : tab === "Wallet" ? (
+          <Wallet v={v} now={now} send={send} jump={jump} />
+        ) : tab === "Work" ? (
+          <Work
+            v={v}
+            now={now}
+            go={go}
+            send={send}
+            edit={() => set("Profile")}
+          />
+        ) : (
+          <Gigs
+            key={me.id + revision}
+            v={v}
+            now={now}
+            send={send}
+            chat={openChat}
+            go={go}
+            switchTo={switchTo}
+          />
+        )}
+        <footer>
+          {brand.name} · {brand.meaning} ·{" "}
+          {v.demo ? "Fictional profiles and ratings. " : ""}Worker locations are
+          approximate.
+        </footer>
+      </main>
+      <dialog
+        className="entry"
+        aria-labelledby="formTitle"
+        ref={dialog}
+        onCancel={() => set("")}
+      >
+        <div className="entryClose">
+          <button aria-label="Close" className="close" onClick={() => set("")}>
+            <X />
+          </button>
+        </div>
+        {alert}
+        {modal === "Account" ? (
+          <Account demo={v.demo} logout={() => send("Logout")} />
+        ) : modal === "Profile" ? (
+          <Profile p={me} send={send} />
+        ) : modal === "Book" && selected ? (
+          <Book p={selected} send={send} />
+        ) : null}
+      </dialog>
+      {loading && (
+        <div className="loading" role="status">
+          Saving…
+        </div>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,20 @@
+.local-tools/
+.reference/
+.secrets/
+.amplify/
+.env*
+!.env.example
+node_modules/
+.next/
+*.tsbuildinfo
+test-results/
+.DS_Store
+
+/amplify.local.json
+next-env.d.ts
+g2p-demo.mp4
+
+# Local submission materials and private reference notes
+/docs/hackathon/*
+!/docs/hackathon/skill-installation.md
+/docs/reference-analysis.md

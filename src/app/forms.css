@@ -1,0 +1,597 @@
+body:has(dialog.entry[open]) {
+  overflow: hidden;
+}
+dialog.entry {
+  width: min(884px, 94vw);
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  overscroll-behavior: contain;
+  box-shadow: 0 25px 110px #001e1b40;
+  scroll-padding-block: 50px 95px;
+}
+.entry::backdrop {
+  background: #07272099;
+  backdrop-filter: blur(7px);
+}
+.entryClose {
+  height: 0;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.entry .close {
+  top: 14px;
+  right: 15px;
+  background: #f3f6f2;
+  border: 1px solid #e3eae4;
+  color: var(--green);
+  padding: 9px;
+}
+.entry .close:hover {
+  background: #e0ebdf;
+}
+.entry .close svg {
+  width: 18px;
+  height: 18px;
+}
+.entry .formLayout {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+.formBanner {
+  background: linear-gradient(150deg, #083f37, #105b50);
+  color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 33px 29px 115px;
+  overflow-wrap: anywhere;
+}
+.formBanner .engrave {
+  overflow: visible;
+  width: 142%;
+  height: 246px;
+  right: -15%;
+  bottom: -75px;
+  z-index: -1;
+  opacity: 0.8;
+}
+.formBrand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 29px;
+  letter-spacing: -2px;
+  font-weight: 850;
+  margin-bottom: 48px;
+}
+.formBrand span {
+  display: grid;
+  place-items: center;
+  font: 900 27px/1 Arial;
+  background: var(--lime);
+  color: var(--green);
+  width: 31px;
+  height: 31px;
+  border-radius: 10px;
+}
+.formPerson .face {
+  width: 76px;
+  border: 3px solid #fff9;
+  margin-bottom: 15px;
+}
+.formPerson h3,
+.authIntro h3 {
+  line-height: 1.12;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin: 0 0 8px;
+}
+.formBanner p {
+  color: #e3f2e8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.formRating,
+.formTrust,
+.livePrice {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #e0f3e3;
+  font-weight: 550;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.formRating svg,
+.formTrust svg {
+  color: var(--lime);
+}
+.formBanner .profileBio {
+  margin-top: 24px;
+  font-size: 14px;
+}
+.livePrice,
+.formTrust {
+  border-top: 1px solid #fff3;
+  padding-top: 16px;
+  margin-top: 22px;
+}
+.livePrice b {
+  font-size: 18px;
+  color: var(--lime);
+}
+.previewTitle {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.085em;
+  color: var(--lime);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+.entry .formBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px 38px 0;
+  min-width: 0;
+}
+.formBody h2 {
+  font-size: 30px;
+  margin: 0 32px 6px 0;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+.formBody p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.formBody small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.formBody label {
+  display: block;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 750;
+}
+.formBody :is(input:not([type="checkbox"]), select, textarea),
+.hourPicker {
+  height: 47px;
+  font-size: 16px;
+  margin-top: 7px;
+  padding: 0 13px;
+  border: 1px solid #cfdad3;
+  box-shadow: 0 2px 3px #071c1904;
+  border-radius: 12px;
+  color: var(--ink);
+  background: #fcfdfb;
+  min-width: 0;
+}
+.entry .formBody textarea {
+  height: 84px;
+  padding: 11px 13px;
+  display: block;
+}
+.formBody :is(input, select, textarea):focus,
+.hourPicker:focus-within {
+  outline: 3px solid #24876122;
+  border-color: #32775c;
+}
+.formBody :is(input, textarea)::placeholder {
+  font-size: 14px;
+  color: #6b7c73;
+}
+.formBody input[readonly] {
+  background: #edf2eb;
+  color: #476358;
+}
+.formBody .pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.fieldIcon,
+.passwordField {
+  display: block;
+  position: relative;
+}
+.fieldIcon > svg,
+.fieldIcon > b {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64786f;
+  width: 17px;
+  font-size: 17px;
+}
+.formBody .fieldIcon input:not([type="checkbox"]) {
+  padding-left: 41px;
+}
+.formBody label + small {
+  margin-top: 6px;
+}
+.formBody .primary {
+  min-height: 48px;
+  padding: 12px 19px;
+  font-size: 14px;
+}
+.commitBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0 -38px;
+  border-top: 1px solid #e1e8e0;
+  background: white;
+  padding: 18px 38px 22px;
+  box-shadow: 0 -9px 18px #17382804;
+}
+.commitBar strong {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  display: block;
+}
+.commitBar button {
+  flex-shrink: 0;
+}
+.hourPicker {
+  padding: 3px;
+  display: flex;
+  align-items: center;
+}
+.hourPicker button {
+  height: 38px;
+  min-width: 36px;
+  padding: 6px;
+  border-radius: 9px;
+  color: var(--green);
+  background: #edf4e9;
+}
+.hourPicker button:disabled {
+  background: none;
+  color: #81908a;
+}
+.formBody .hourPicker input[type="number"] {
+  appearance: textfield;
+  text-align: center;
+  font-weight: 700;
+  height: 100%;
+  border: none;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  box-shadow: none;
+}
+.hourPicker input::-webkit-inner-spin-button,
+.hourPicker input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.quote {
+  border-radius: 15px;
+  background: #f2f6f0;
+  padding: 15px 17px;
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+}
+.quote > div {
+  display: flex;
+  justify-content: space-between;
+}
+.quote small {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  margin-top: 3px;
+}
+.formBody .flexRate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.flexRate input {
+  accent-color: var(--green);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.servicePoint {
+  margin-top: -6px;
+  background: #f3f7f1;
+  padding: 10px 15px 13px;
+  border-radius: 13px;
+}
+.servicePoint button,
+.joinLink button,
+.forgotLink,
+.demoNote button {
+  color: var(--green);
+  font-size: 13px;
+  padding: 4px 0;
+  gap: 6px;
+  font-weight: 800;
+}
+.servicePoint button:hover,
+.joinLink button:hover,
+.forgotLink:hover,
+.demoNote button:hover {
+  text-decoration: underline;
+  background: none;
+}
+.profileLayout .primary {
+  min-width: 42%;
+}
+.entry:has(.accountLayout) {
+  width: min(806px, 94vw);
+}
+.entry .accountLayout {
+  grid-template-columns: 41% minmax(0, 1fr);
+}
+.accountLayout .formBanner {
+  padding: 36px 32px 155px;
+}
+.accountLayout .formBrand {
+  margin-bottom: 75px;
+}
+.authIntro h3 {
+  font-size: 44px;
+  letter-spacing: -0.065em;
+  margin-bottom: 13px;
+}
+.authIntro em {
+  font-style: normal;
+  color: var(--lime);
+}
+.authIntro p {
+  font-size: 16px;
+}
+.accountLayout .formBody {
+  padding: 42px 40px 24px;
+  gap: 20px;
+  justify-content: center;
+}
+.formBody .passwordField input:not([type="checkbox"]) {
+  padding-right: 46px;
+}
+.showPass {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  padding: 12px;
+  color: var(--muted);
+}
+.forgotLink {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  font-size: 12px;
+}
+.joinLink,
+.demoNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.demoNote {
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.demoNote button {
+  font-size: 12px;
+  color: var(--muted);
+}
+.notice,
+.entry [role="alert"] {
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  font-size: 13px;
+  margin: 0;
+  background: #eaf6e4;
+  color: #24543b;
+}
+.notice svg {
+  flex: none;
+}
+.entry [role="alert"] {
+  background: #fff1e9;
+  color: #843f20;
+  flex-wrap: wrap;
+}
+@media (max-width: 740px) {
+  dialog.entry,
+  .entry:has(.accountLayout) {
+    width: min(100%, 520px);
+    max-width: 100vw;
+    margin: auto auto 0;
+    max-height: 96dvh;
+    border-radius: 24px 24px 0 0;
+  }
+  .entry .formLayout,
+  .entry .accountLayout {
+    display: block;
+  }
+  .entry .formBanner {
+    padding: 21px 59px 21px 21px;
+  }
+  .formBanner .engrave {
+    width: 56%;
+    height: 110%;
+    right: -10%;
+    bottom: -15%;
+    opacity: 0.52;
+  }
+  .entry .close {
+    background: #ffffffed;
+    right: 13px;
+    top: 15px;
+  }
+  .formBanner .formBrand,
+  .formBanner .profileBio,
+  .formBanner .previewTitle,
+  .authIntro,
+  .formTrust {
+    display: none;
+  }
+  .entry .accountLayout .formBrand {
+    display: flex;
+    margin: 0;
+  }
+  .formPerson {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .formPerson .face {
+    width: 52px;
+    flex: none;
+    border-width: 2px;
+    margin: 0;
+  }
+  .formPerson h3 {
+    font-size: 21px;
+    margin: 0 0 3px;
+  }
+  .formPerson p {
+    font-size: 13px;
+  }
+  .formRating,
+  .livePrice {
+    margin: 10px -30px 0 0;
+    font-size: 12px;
+    gap: 5px;
+    border: 0;
+    padding: 0;
+  }
+  .livePrice b {
+    font-size: 14px;
+  }
+  .entry .formBody {
+    padding: 22px 20px 0;
+    gap: 15px;
+  }
+  .accountLayout .formBody {
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+  .formBody h2 {
+    font-size: 25px;
+  }
+  .formBody p {
+    font-size: 13px;
+  }
+  .formBody .pair {
+    gap: 12px;
+  }
+  .formBody label {
+    font-size: 13px;
+  }
+  .formBody .primary {
+    padding: 11px 16px;
+  }
+  .commitBar {
+    margin: 0 -20px;
+    padding: 13px 20px calc(14px + env(safe-area-inset-bottom));
+  }
+  .commitBar strong {
+    font-size: 19px;
+  }
+  .formBody .pair label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .formBody .pair .fieldIcon input:not([type="checkbox"]) {
+    padding-left: 31px;
+    padding-right: 4px;
+  }
+  .pair .fieldIcon b {
+    left: 10px;
+  }
+  .entry .profileLayout .formBody {
+    gap: 10px;
+    padding-top: 16px;
+  }
+  .bookingLayout .profileBio,
+  .bookingLayout .formTrust {
+    display: block;
+    margin: 8px -30px 0 0;
+    font-size: 12px;
+    border: 0;
+    padding: 0;
+  }
+  .bookingLayout .formTrust svg {
+    display: inline;
+    margin-right: 6px;
+  }
+  .formBody :is(input, textarea)::placeholder {
+    font-size: 13px;
+  }
+}
+@media (max-width: 375px) {
+  .commitBar button svg {
+    display: none;
+  }
+  .formBody .pair label {
+    font-size: 12px;
+  }
+  .hourPicker button {
+    min-width: 32px;
+  }
+  .commitBar strong {
+    font-size: 17px;
+  }
+}
+@media (min-width: 741px) {
+  .entry .profileLayout .formBody {
+    gap: 14px;
+    padding-top: 28px;
+  }
+  .profileLayout .commitBar {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 375px) {
+  .profileLayout .commitBar {
+    padding-inline: 14px;
+  }
+  .profileLayout .primary {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 740px) {
+  .entry .profileLayout .formBanner {
+    padding-block: 16px;
+  }
+  .profileLayout .formBody .pair {
+    row-gap: 10px;
+  }
+  .profileLayout .formBody textarea {
+    min-height: 72px;
+    height: 72px;
+  }
+}

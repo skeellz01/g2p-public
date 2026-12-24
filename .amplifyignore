@@ -1,0 +1,15 @@
+.local-tools/
+.reference/
+.secrets/
+.env*
+docs/
+tests/
+test-results/
+.next/
+amplify.local.json
+g2p-demo.mp4
+.github/
+AGENTS.md
+README.md
+*.tsbuildinfo
+next-env.d.ts

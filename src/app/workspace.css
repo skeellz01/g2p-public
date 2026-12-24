@@ -1,0 +1,477 @@
+nav button {
+  padding-inline: 14px;
+  position: relative;
+}
+.count {
+  background: var(--green);
+  color: white;
+  font-weight: 750;
+  border-radius: 14px;
+  padding: 2px 7px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.hubHead,
+.tx {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.hubHead {
+  margin: 15px 0 26px;
+}
+.hubHead h1 {
+  margin: 0 0 8px;
+}
+.hubHead p,
+.panel p {
+  color: var(--muted);
+}
+.export {
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.conversation,
+.balanceGrid,
+.financeGrid {
+  display: grid;
+  gap: 18px;
+}
+.balanceGrid {
+  grid-template-columns: 45% 1fr;
+}
+.balance,
+.funds,
+.panel,
+.conversation {
+  border-radius: 23px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 26px;
+  min-width: 0;
+}
+.balance {
+  background: var(--green);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+}
+.balance > svg {
+  position: absolute;
+  right: 28px;
+  top: 30px;
+  color: var(--lime);
+}
+.balance::before,
+.balance::after {
+  content: "";
+  position: absolute;
+  right: -110px;
+  bottom: -145px;
+  border: 2px solid #c1f66a30;
+  border-radius: 50%;
+  width: 305px;
+  height: 305px;
+  pointer-events: none;
+}
+.balance::after {
+  right: -85px;
+  bottom: -165px;
+}
+.balance h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 14px 0 30px;
+  overflow-wrap: anywhere;
+}
+.balance p {
+  color: #e3eee4;
+}
+.balance button {
+  color: var(--ink);
+  background: var(--lime);
+  padding: 12px 24px;
+}
+.balance button + button {
+  background: #fff1;
+  color: white;
+  border: 1px solid #fff6;
+}
+.balance button:disabled {
+  opacity: 0.55;
+}
+.funds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 23px;
+}
+.funds svg {
+  width: 18px;
+  height: 18px;
+  color: #257362;
+}
+.funds small,
+.funds strong,
+.tx small,
+.threadRow small,
+.chatHead small {
+  display: block;
+}
+.funds strong {
+  margin-top: 5px;
+  font-size: 23px;
+}
+.financeGrid {
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+  margin-top: 20px;
+}
+.panel {
+  display: grid;
+  gap: 14px;
+}
+section.panel,
+form.panel {
+  margin-top: 16px;
+}
+.financeGrid .panel {
+  margin-top: 0;
+}
+.panel select {
+  width: auto;
+  padding: 6px 13px;
+  font-size: 14px;
+}
+.panel h3 {
+  font-size: 21px;
+}
+.tx {
+  padding: 17px 0 4px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.tx button:not(.primary) {
+  padding: 6px 0;
+  color: var(--green);
+  font-size: 13px;
+}
+.tx small {
+  font-size: 12px;
+}
+.tx > b {
+  white-space: nowrap;
+}
+.creditValue {
+  color: #147252;
+}
+.caseFile,
+.safety {
+  padding: 18px;
+  border: 1px solid #eadfc2;
+  background: #fffbef;
+  border-radius: 16px;
+  display: grid;
+  gap: 10px;
+}
+.caseFile button {
+  font-size: 13px;
+}
+.caseFile .note {
+  border-left: 3px solid #cbb88a;
+  padding-left: 12px;
+}
+.caseFile p {
+  margin: 0;
+  color: #443d2d;
+}
+.caseFile .row {
+  flex-wrap: wrap;
+}
+.conversation {
+  grid-template-columns: 31% 1fr;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  height: clamp(460px, calc(100dvh - 303px), 790px);
+}
+.conversation aside {
+  border-right: 1px solid var(--line);
+  overflow: auto;
+  padding: 12px;
+}
+.threadRow {
+  width: 100%;
+  border-radius: 15px;
+  padding: 17px 14px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+}
+.threadRow span {
+  min-width: 0;
+}
+.threadRow > span {
+  flex: 1;
+}
+.threadRow strong,
+.chatHead strong {
+  display: block;
+  font-size: 16px;
+}
+.threadRow small,
+.threadRow span span,
+.chatHead small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.threadRow span span,
+.threadRow strong,
+.chatHead strong {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.threadRow span span {
+  margin-top: 4px;
+}
+.threadRow .face,
+.chatHead .face {
+  width: 46px;
+}
+.thread {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: auto;
+}
+.chatHead {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 20px;
+}
+.chatHead .grow {
+  min-width: 0;
+}
+.chatHead button {
+  padding: 10px 12px;
+}
+.choose {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+}
+.safety {
+  position: absolute;
+  right: 15px;
+  top: 74px;
+  max-width: min(420px, 95%);
+  max-height: 75%;
+  overflow: auto;
+  z-index: 2;
+  box-shadow: 0 15px 40px #17382820;
+  background: white;
+  border-color: var(--line);
+}
+.messages {
+  overflow-y: auto;
+  flex: 1;
+  background: #f3f6f1;
+  padding: 20px 24px;
+  min-height: 130px;
+  overscroll-behavior: contain;
+}
+.threadTitle {
+  width: fit-content;
+  margin: 0 auto 18px;
+  text-align: center;
+  background: #e5ede2;
+  color: #345347;
+  border-radius: 12px;
+  padding: 6px 14px;
+  max-width: 90%;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.bubble {
+  padding: 12px 16px;
+  background: white;
+  width: fit-content;
+  max-width: 78%;
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: 0 2px 3px #102e2308;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.bubble.mine {
+  margin-left: auto;
+  background: #d8f5b6;
+  border-radius: 18px 18px 4px;
+}
+.bubble small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  color: #42594a;
+  font-size: 11px;
+  justify-content: flex-end;
+}
+.bubble img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: 11px;
+}
+.bubble b {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.compose {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+  gap: 10px;
+}
+.compose .primary,
+.attach {
+  padding: 13px;
+}
+.compose input[type="text"],
+.compose .row > input {
+  border: none;
+  min-width: 0;
+  border-radius: 15px;
+  background: #f3f6f1;
+  padding: 14px;
+}
+.attach {
+  position: relative;
+  cursor: pointer;
+  color: var(--green);
+}
+.attach input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.attach:focus-within {
+  outline: 2px solid var(--green);
+}
+@media (max-width: 1000px) {
+  nav {
+    gap: 2px;
+  }
+  nav button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .conversation {
+    grid-template-columns: 36% 1fr;
+  }
+  .threadRow {
+    padding: 10px;
+    gap: 8px;
+  }
+}
+@media (max-width: 860px) {
+  nav {
+    position: fixed;
+    z-index: 5;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 7px 0 calc(7px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    border-top: 1px solid var(--line);
+  }
+  nav button {
+    padding: 6px 4px;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    font-size: 11px;
+    border-radius: 12px;
+  }
+  nav .count {
+    position: absolute;
+    right: 5px;
+    top: -5px;
+  }
+  body {
+    padding-bottom: 80px;
+  }
+  .balanceGrid,
+  .financeGrid {
+    grid-template-columns: 1fr;
+  }
+  .hubHead h1 {
+    font-size: 30px;
+  }
+  .hubHead p {
+    font-size: 12px;
+  }
+  .hubHead {
+    margin: 4px 0 16px;
+    flex-wrap: wrap;
+  }
+  .hubHead label,
+  .export {
+    font-size: 12px;
+  }
+  .balance,
+  .funds,
+  .panel {
+    padding: 20px;
+  }
+  .funds strong {
+    font-size: 19px;
+  }
+  .conversation {
+    grid-template-columns: 1fr;
+    height: calc(100dvh - 325px);
+    min-height: 365px;
+  }
+  .conversation.opened aside,
+  .choose {
+    display: none;
+  }
+  .messages,
+  .compose {
+    padding: 12px;
+  }
+  .chatHead {
+    padding: 12px 8px;
+    gap: 6px;
+  }
+  .chatHead .face {
+    width: 35px;
+  }
+  .chatHead button {
+    padding: 8px;
+  }
+  .chatHead strong {
+    font-size: 14px;
+  }
+  .chatHead small {
+    font-size: 11px;
+  }
+  .bubble {
+    font-size: 14px;
+    max-width: 90%;
+    padding: 10px 13px;
+  }
+  .bubble small {
+    font-size: 10px;
+  }
+}
