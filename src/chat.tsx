@@ -1,4 +1,6 @@
-import { EmptyChat, Find, Heading } from "./studio";
+import { usePending } from "./pending";
+import { ConversationSkeleton } from "./placeholders";
+import { EmptyChat, Find, Heading } from "./shared";
 import Image from "next/image";
 import { Fragment, useState, useRef, useEffect, useEffectEvent } from "react";
 import {
@@ -160,6 +162,7 @@ function Thread({
   refresh: () => void;
   evidence: boolean;
 }) {
+  const pending = usePending();
   const p = partner(g, v),
     muted = v.prefs.muted.includes(g.id),
     ownBlock = v.prefs.blocked.includes(p.id);
@@ -311,11 +314,7 @@ function Thread({
         <div className="grow">
           <strong>{p.name}</strong>
           <small>
-            {paused
-              ? "Paused · tap to resume"
-              : ready
-                ? g.skill + " · " + g.status
-                : "Connecting…"}
+            {paused ? "Paused · tap to resume" : g.skill + " · " + g.status}
           </small>
         </div>
         <button className="outline" onClick={jump}>
@@ -335,12 +334,16 @@ function Thread({
           <div className="buttons">
             <button
               className="outline"
+              aria-busy={pending(muted ? "Unmute" : "Mute", g.id)}
+              disabled={pending(muted ? "Unmute" : "Mute", g.id)}
               onClick={() => send(muted ? "Unmute" : "Mute", g.id)}
             >
               {muted ? "Unmute" : "Mute"} chat
             </button>
             <button
               className="outline"
+              aria-busy={pending(ownBlock ? "Unblock" : "Block", p.id)}
+              disabled={pending(ownBlock ? "Unblock" : "Block", p.id)}
               onClick={() => send(ownBlock ? "Unblock" : "Block", p.id)}
             >
               {ownBlock ? "Unblock" : "Block"} contact
@@ -377,6 +380,7 @@ function Thread({
       )}
       <div className="messages" role="log" ref={log}>
         <div className="threadTitle">{g.task}</div>
+        {!ready && !error && <ConversationSkeleton />}
         {!posts.length && ready && (
           <div className="hello">
             <Face n={p.avatar} />
@@ -502,6 +506,7 @@ function Thread({
             <button
               className="primary"
               aria-label="Send message"
+              aria-busy={busy}
               disabled={busy || (!body.trim() && !photo)}
             >
               <SendHorizontal size={19} />

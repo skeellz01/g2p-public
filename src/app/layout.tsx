@@ -4,6 +4,8 @@ import "./style.css";
 import "./workspace.css";
 import "./studio.css";
 import "./forms.css";
+import "./explore.css";
+import "./skeleton.css";
 import { brand } from "../model";
 export const metadata = {
   title: brand.name + " • " + brand.meaning,

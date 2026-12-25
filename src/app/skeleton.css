@@ -1,0 +1,344 @@
+/* Reserve the same columns as the live views, with a soft sweep on each surface. */
+.bone {
+  display: block;
+  max-width: 100%;
+  border-radius: 8px;
+  background: #e4ebe5;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.bone::after,
+.ghostStreets:after,
+.actionProgress:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 24%,
+    #ffffff88 51%,
+    transparent 78%
+  );
+  transform: translateX(-100%);
+  animation: g2p-sweep 1.85s ease-in-out infinite;
+}
+@keyframes g2p-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+.ghostNav {
+  gap: 36px;
+}
+.ghostDemo {
+  min-height: 50px;
+}
+.ghostDemo .bone,
+.ghostNav .bone {
+  background: #dfe8df;
+}
+.boneRow,
+.boneStack,
+.boneCard,
+.ghostProfile,
+.ghostThread,
+.ghostBubbles {
+  display: flex;
+  gap: 13px;
+  min-width: 0;
+}
+.boneRow {
+  align-items: center;
+  justify-content: space-between;
+}
+.boneStack,
+.boneCard,
+.ghostProfile,
+.ghostThread,
+.ghostBubbles {
+  flex-direction: column;
+}
+.boneStack {
+  flex: 1;
+  gap: 10px;
+}
+.boneCard {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  background: white;
+  gap: 20px;
+}
+.boneRule {
+  height: 1px;
+  background: #eaf0ea;
+}
+.boneDark {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #093c36, #116557);
+}
+.boneDark .bone {
+  background: #ffffff30;
+}
+.boneDark .bone:after {
+  opacity: 0.32;
+}
+.boneSearch {
+  width: 45%;
+  max-width: 555px;
+}
+.boneSearch .bone {
+  background: #eff6ed;
+}
+.boneCats > div {
+  padding: 13px 8px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  flex: 1 0 90px;
+  height: 86px;
+  background: #fff;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+}
+.boneCats > div:first-child {
+  background: #d6e9dd;
+}
+.skeletonGroup {
+  pointer-events: none;
+  user-select: none;
+}
+.skeletonGroup .exploreTools > .bone {
+  margin-right: auto;
+}
+.skeletonGroup .locationTools > .bone {
+  background: #e4ebe5;
+  max-width: 100%;
+  border: none;
+}
+.skeletonGroup .compact .boneCard {
+  gap: 13px;
+  padding: 17px 19px;
+}
+.ghostStreets {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #e6efe6;
+  pointer-events: none;
+}
+.ghostStreets svg {
+  display: block;
+}
+.ghostStreets:after {
+  animation-duration: 2.6s;
+  opacity: 0.68;
+}
+.boneControls {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.boneControls .bone {
+  background: white;
+  border-radius: 16px;
+}
+.skeletonGroup .hubHead .boneStack {
+  max-width: 320px;
+}
+.skeletonGroup .balanceGrid > .boneCard {
+  padding: 34px;
+  justify-content: space-between;
+  min-height: 220px;
+}
+.skeletonGroup .funds .boneStack {
+  justify-content: center;
+}
+.skeletonGroup .rail .boneCard .engrave {
+  z-index: -1;
+}
+.ghostProfile {
+  padding: 0 26px 26px;
+  gap: 19px;
+}
+.ghostProfile > .bone:first-child {
+  border: 5px solid white;
+  margin-top: -48px;
+}
+.ghostChat > .boneCard {
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+}
+.ghostThread {
+  padding: 20px;
+  justify-content: space-between;
+  background: #f6f9f4;
+}
+.ghostBubbles {
+  gap: 18px;
+  padding: 14px 0;
+}
+.ghostBubbles .bone {
+  background: #e1eae1;
+  border-radius: 18px 18px 18px 4px;
+}
+.ghostBubbles .bone:nth-child(even) {
+  align-self: flex-end;
+  background: #d9ebd4;
+  border-radius: 18px 18px 4px;
+}
+.ghostForm .formBody {
+  padding-bottom: 32px;
+  gap: 23px;
+}
+.ghostForm .boneStack {
+  flex: none;
+}
+.ghostForm .formBanner .engrave {
+  z-index: -1;
+}
+.ghostForm.accountLayout {
+  min-height: 510px;
+}
+.ghostForm.profileLayout {
+  min-height: 695px;
+}
+.ghostForm.bookingLayout {
+  min-height: 630px;
+}
+.actionProgress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  overflow: hidden;
+  background: #9addac;
+  z-index: 30;
+  animation: revealProgress 0.18s 0.16s both;
+}
+.actionProgress:after {
+  background: linear-gradient(90deg, transparent, #125b50, transparent);
+  animation-duration: 1.2s;
+}
+@keyframes revealProgress {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+button[aria-busy="true"] {
+  position: relative;
+  pointer-events: none;
+  cursor: progress;
+}
+button[aria-busy="true"]:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle, #d5ff99 2.5px, transparent 3px) center/10px 10px
+      no-repeat,
+    radial-gradient(circle, #d5ff99 2.5px, transparent 3px) calc(50% - 9px)
+      center/10px 10px no-repeat,
+    radial-gradient(circle, #d5ff99 2.5px, transparent 3px) calc(50% + 9px)
+      center/10px 10px no-repeat,
+    #104f46;
+  animation: g2p-tap 1.15s ease-in-out infinite;
+}
+@keyframes g2p-tap {
+  50% {
+    background-position:
+      center calc(50% - 3px),
+      calc(50% - 9px) calc(50% + 2px),
+      calc(50% + 9px) calc(50% + 2px);
+  }
+}
+@media (max-width: 860px) {
+  .ghostNav {
+    justify-content: space-around;
+    gap: 16px;
+    height: 65px;
+  }
+  .ghostNav .bone {
+    max-width: 12%;
+    height: 26px !important;
+  }
+  .ghostThread {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .ghostDemo {
+    min-height: 70px;
+    gap: 10px;
+  }
+  .skeletonGroup .heroText,
+  .skeletonGroup .exploreHero .boneStack {
+    margin-bottom: 11px;
+  }
+  .skeletonGroup .exploreHero .boneStack > .bone:first-child {
+    max-width: 265px;
+    height: 30px !important;
+  }
+  .skeletonGroup .exploreHero .boneStack > .bone:last-child {
+    display: none;
+  }
+  .boneSearch {
+    width: 100%;
+  }
+  .boneSearch .bone {
+    height: 50px !important;
+  }
+  .boneCats > div {
+    flex: 0 0 clamp(75px, 19vw, 95px);
+    height: 67px;
+    gap: 6px;
+  }
+  .skeletonGroup .locationTools > .bone {
+    width: 100% !important;
+  }
+  .skeletonGroup .exploreTools > .bone {
+    max-width: 46%;
+  }
+  .skeletonGroup .exploreTools .viewmode {
+    width: 33%;
+    max-width: 128px;
+  }
+  .skeletonGroup .exploreTools .locationTools {
+    grid-template-columns: 1fr 40px 29% 40px;
+  }
+  .skeletonGroup .hubHead {
+    flex-wrap: nowrap;
+  }
+  .skeletonGroup .balanceGrid > .boneCard {
+    padding: 24px;
+    min-height: 182px;
+  }
+  .boneCard {
+    padding: 18px;
+  }
+  .entry .ghostForm .formBody {
+    padding-bottom: 26px;
+  }
+  .ghostForm .formBanner .boneStack {
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bone:after,
+  .ghostStreets:after,
+  .actionProgress:after {
+    display: none;
+  }
+  .actionProgress,
+  button[aria-busy="true"]:after {
+    animation: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { usePending } from "./pending";
 import { CasePanel } from "./cases";
 import { balances, netEarned, onHold, commission } from "./model";
 import {
@@ -32,6 +33,7 @@ export function Job({
   chat: (evidence?: boolean) => void;
   wallet: () => void;
 }) {
+  const pending = usePending();
   const [form, set] = useState("");
   const buyer = g.buyer === v.me,
     other = v.people.find((p) => p.id === (buyer ? g.worker : g.buyer))!;
@@ -214,6 +216,8 @@ export function Job({
           .map((a) => (
             <button
               key={a}
+              aria-busy={pending(a, g.id)}
+              disabled={pending(a, g.id)}
               className={
                 ["Decline", "Cancel", "Dispute"].includes(a)
                   ? "outline"

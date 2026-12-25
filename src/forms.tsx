@@ -1,8 +1,9 @@
+import { usePending } from "./pending";
 import { coarse, Point } from "./locations";
 import { useState, useRef, type ReactNode } from "react";
 import { areas, money, Person, services } from "./model";
 import { Face } from "./art";
-import { Lines } from "./studio";
+import { Lines } from "./shared";
 import { Send, call } from "./client";
 import {
   ArrowRight,
@@ -60,6 +61,7 @@ export function Account({
   demo: boolean;
   logout: () => void;
 }) {
+  const pending = usePending();
   const reset = new URLSearchParams(location.search).get("token");
   const [mode, set] = useState(reset ? "Reset" : "Login"),
     [note, msg] = useState(""),
@@ -95,7 +97,11 @@ export function Account({
             Your email is verified. Manage your service and availability in
             Work.
           </p>
-          <button className="primary" onClick={logout}>
+          <button
+            className="primary"
+            aria-busy={pending("Logout")}
+            onClick={logout}
+          >
             Sign out
           </button>
         </section>
@@ -219,16 +225,14 @@ export function Account({
             </div>
           )}
           {error && <div role="alert">{error}</div>}
-          <button className="primary" disabled={busy}>
-            {busy
-              ? "Please wait…"
-              : login
-                ? "Sign in"
-                : forgot
-                  ? "Email reset link"
-                  : register
-                    ? "Create account"
-                    : "Save new password"}
+          <button className="primary" aria-busy={busy} disabled={busy}>
+            {login
+              ? "Sign in"
+              : forgot
+                ? "Email reset link"
+                : register
+                  ? "Create account"
+                  : "Save new password"}
             <ArrowRight size={17} />
           </button>
           <div className="joinLink">
@@ -243,7 +247,12 @@ export function Account({
           </div>
           <div className="demoNote">
             <small>Payments and ID checks are simulated.</small>
-            <button type="button" disabled={busy} onClick={logout}>
+            <button
+              type="button"
+              disabled={busy}
+              aria-busy={pending("Logout")}
+              onClick={logout}
+            >
               <RotateCcw size={13} />
               Start a fresh demo
             </button>
@@ -269,6 +278,7 @@ function Identity({ p }: { p: Person }) {
 }
 
 export function Book({ p, send }: { p: Person; send: Send }) {
+  const booking = usePending()("Book", p.id);
   const [hours, setHours] = useState(1),
     [offer, setOffer] = useState(p.rate / 100);
   const valid =
@@ -405,7 +415,7 @@ export function Book({ p, send }: { p: Person; send: Send }) {
             <small>Maximum total</small>
             <strong>{valid ? money(labour + p.travel) : "—"}</strong>
           </div>
-          <button className="primary">
+          <button className="primary" disabled={booking} aria-busy={booking}>
             Send request
             <ArrowRight size={16} />
           </button>
@@ -416,6 +426,7 @@ export function Book({ p, send }: { p: Person; send: Send }) {
 }
 
 export function Profile({ p, send }: { p: Person; send: Send }) {
+  const saving = usePending()("Profile");
   const [point, position] = useState<Point | undefined>(p.point),
     [notice, msg] = useState(""),
     [locating, locate] = useState(false);
@@ -525,16 +536,13 @@ export function Profile({ p, send }: { p: Person; send: Send }) {
         <div className="servicePoint">
           <button
             className="locate"
+            aria-busy={locating}
             type="button"
             disabled={locating}
             onClick={pin}
           >
             <LocateFixed size={16} />
-            {locating
-              ? "Locating…"
-              : point
-                ? "Use district centre"
-                : "Use approximate location"}
+            {point ? "Use district centre" : "Use approximate location"}
           </button>
           <small role="status">
             {notice ||
@@ -580,7 +588,11 @@ export function Profile({ p, send }: { p: Person; send: Send }) {
             <input type="checkbox" name="flex" defaultChecked={p.flex} />
             Accept rate offers
           </label>
-          <button className="primary" disabled={locating}>
+          <button
+            className="primary"
+            aria-busy={saving}
+            disabled={locating || saving}
+          >
             <Check size={17} />
             Save profile
           </button>

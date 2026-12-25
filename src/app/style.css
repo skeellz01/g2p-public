@@ -397,22 +397,6 @@ summary {
 [role="alert"] button {
   display: inline;
 }
-.loading {
-  position: fixed;
-  bottom: 8%;
-  left: 45%;
-  color: white;
-  background: var(--green);
-  padding: 12px;
-  border-radius: 12px;
-}
-.skeleton {
-  margin: 6vw;
-  border-radius: 28px;
-  height: 350px;
-  padding: 40px;
-  background: #e1ede3;
-}
 @media (max-width: 1100px) {
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -1,3 +1,4 @@
+import { usePending } from "./pending";
 import { useState } from "react";
 import { Gig, View, money, onHold, netEarned } from "./model";
 import { Send } from "./client";
@@ -13,6 +14,7 @@ export function CasePanel({
   send: Send;
   chat: () => void;
 }) {
+  const pending = usePending();
   const [form, set] = useState("");
   const f = g.caseFile;
   const who = (id: string) =>
@@ -58,12 +60,16 @@ export function CasePanel({
                 <div className="buttons">
                   <button
                     className="primary"
+                    aria-busy={pending("Accept resolution", g.id)}
+                    disabled={pending("Accept resolution", g.id)}
                     onClick={() => send("Accept resolution", g.id, proposal.id)}
                   >
                     Accept resolution
                   </button>
                   <button
                     className="outline"
+                    aria-busy={pending("Reject resolution", g.id)}
+                    disabled={pending("Reject resolution", g.id)}
                     onClick={() => send("Reject resolution", g.id, proposal.id)}
                   >
                     Reject resolution
@@ -81,7 +87,12 @@ export function CasePanel({
               ...(f?.status !== "Escalated" ? ["Escalate"] : []),
               ...((f?.openedBy || g.buyer) === v.me ? ["Close case"] : []),
             ].map((a) => (
-              <button className="outline" key={a} onClick={() => set(a)}>
+              <button
+                className="outline"
+                key={a}
+                aria-busy={pending(a, g.id)}
+                onClick={() => set(a)}
+              >
                 {a}
               </button>
             ))}

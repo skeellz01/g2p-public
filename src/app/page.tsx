@@ -14,10 +14,35 @@ import { brand, Person, View } from "../model";
 import { call, Send } from "../client";
 import { Notifications } from "../notifications";
 import Discover from "../discover";
-import { Account, Book, Profile } from "../forms";
-import { Inbox } from "../chat";
-import { Wallet } from "../wallet";
-import { Gigs, Work } from "../studio";
+import dynamic from "next/dynamic";
+import {
+  AppSkeleton,
+  ExploreSkeleton,
+  ScreenSkeleton,
+  FormSkeleton,
+} from "../placeholders";
+import { Pending, type RequestState } from "../pending";
+const Gigs = dynamic(() => import("../studio").then((m) => m.Gigs), {
+  loading: () => <ScreenSkeleton page="My gigs" />,
+});
+const Work = dynamic(() => import("../studio").then((m) => m.Work), {
+  loading: () => <ScreenSkeleton page="Work" />,
+});
+const Wallet = dynamic(() => import("../wallet").then((m) => m.Wallet), {
+  loading: () => <ScreenSkeleton page="Wallet" />,
+});
+const Inbox = dynamic(() => import("../chat").then((m) => m.Inbox), {
+  loading: () => <ScreenSkeleton page="Messages" />,
+});
+const Profile = dynamic(() => import("../forms").then((m) => m.Profile), {
+  loading: () => <FormSkeleton kind="profile" />,
+});
+const Book = dynamic(() => import("../forms").then((m) => m.Book), {
+  loading: () => <FormSkeleton kind="booking" />,
+});
+const Account = dynamic(() => import("../forms").then((m) => m.Account), {
+  loading: () => <FormSkeleton kind="account" />,
+});
 export default function Page() {
   const [thread, select] = useState(""),
     [proof, evidence] = useState(false);
@@ -27,13 +52,17 @@ export default function Page() {
     [selected, pick] = useState<Person>(),
     [now, tick] = useState(0),
     [error, warn] = useState(""),
-    [loading, wait] = useState(false);
+    [pending, wait] = useState<RequestState | null>(null),
+    [changing, switching] = useState(false),
+    [focusId, focus] = useState("");
   const [revision, resetFilters] = useState(0);
   const sample = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null),
-    lock = useRef(false);
+    lock = useRef<"refresh" | "action" | null>(null),
+    revisionId = useRef(0);
   function go(page: string) {
     show(page);
+    focus("");
     if (page !== "Messages") {
       select("");
       evidence(false);
@@ -41,13 +70,20 @@ export default function Page() {
     set("");
     window.scrollTo(0, 0);
   }
-  async function run(action: string, as: string, id?: string, data?: unknown) {
-    if (lock.current) {
-      if (action !== "Read") warn("Still syncing. Try again in a moment.");
-      return;
-    }
-    lock.current = true;
-    if (action !== "Read") wait(true);
+  async function run(
+    action: string,
+    as: string,
+    id?: string,
+    data?: unknown,
+    background = false,
+  ) {
+    // A foreground action supersedes a background refresh. Serialize writes.
+    if (lock.current === "action") return;
+    if (background && lock.current) return;
+    const requestId = ++revisionId.current;
+    lock.current = background ? "refresh" : "action";
+    if (action !== "Read") wait({ action, id });
+    else if (!v) warn("");
     try {
       const result = await call({
         action,
@@ -56,6 +92,7 @@ export default function Page() {
         data,
         demoOnly: sample.current,
       });
+      if (requestId !== revisionId.current) return;
       if (result.checkout) {
         location.assign(result.checkout);
         return;
@@ -74,16 +111,27 @@ export default function Page() {
         if (action === "Withdraw") go("Wallet");
       }
     } catch (e) {
+      if (requestId !== revisionId.current) return;
+      if (action === "Read" && v) sample.current = !!v.returnToMember;
       warn((e as Error).message);
     } finally {
-      wait(false);
-      lock.current = false;
+      if (requestId === revisionId.current) {
+        wait(null);
+        switching(false);
+        lock.current = null;
+      }
     }
   }
   const send: Send = (action, id, data) =>
     run(action, v?.demo ? v.me : "buyer", id, data);
   const refresh = useEffectEvent(() =>
-    run("Read", sessionStorage.getItem("actor") || "buyer"),
+    run(
+      "Read",
+      sessionStorage.getItem("actor") || "buyer",
+      undefined,
+      undefined,
+      !!v,
+    ),
   );
   useEffect(() => {
     const read = () => refresh();
@@ -140,11 +188,7 @@ export default function Page() {
     </div>
   );
   if (!v)
-    return (
-      <main>
-        {alert || <div className="skeleton">Loading {brand.name}…</div>}
-      </main>
-    );
+    return alert ? <main className="wrap">{alert}</main> : <AppSkeleton />;
   const me = v.people.find((p) => p.id === v.me)!;
 
   const unread = v.jobs.reduce(
@@ -155,12 +199,7 @@ export default function Page() {
     if (id.startsWith("chat:")) return openChat(id.slice(5));
     resetFilters((r) => r + 1);
     go(id ? "My gigs" : "Work");
-    if (id)
-      requestAnimationFrame(() => {
-        const el = document.getElementById("gig-" + id);
-        el?.focus({ preventScroll: true });
-        el?.scrollIntoView({ block: "center", behavior: "smooth" });
-      });
+    focus(id);
   }
   function openChat(id: string, withProof = false) {
     select(id);
@@ -168,18 +207,28 @@ export default function Page() {
     go("Messages");
   }
   function switchMarket(demo: boolean) {
-    if (lock.current) return;
+    if (lock.current === "action") return;
+    switching(true);
     sample.current = demo;
     go("Explore");
     void run("Read", "buyer");
   }
   function switchTo(id: string) {
+    if (lock.current === "action") return;
+    switching(true);
     void run("Read", id);
     go("My gigs");
   }
   return (
-    <>
-      <header>
+    <Pending.Provider value={pending}>
+      {pending && (
+        <div
+          className="actionProgress"
+          role="status"
+          aria-label={pending.action + " in progress"}
+        />
+      )}
+      <header inert={changing}>
         <div className="wrap">
           <button className="logo" onClick={() => go("Explore")}>
             <span>✳</span>
@@ -231,7 +280,7 @@ export default function Page() {
         </div>
       </header>
       <main className="wrap">
-        <div className="demo">
+        <div className="demo" inert={changing}>
           <span>
             {v.demo ? "Interactive demo" : "Sandbox"} · Simulated ID & payments
           </span>
@@ -258,7 +307,13 @@ export default function Page() {
           )}
         </div>
         {!modal && alert}
-        {tab === "Explore" ? (
+        {changing ? (
+          tab === "Explore" ? (
+            <ExploreSkeleton />
+          ) : (
+            <ScreenSkeleton page={tab} />
+          )
+        ) : tab === "Explore" ? (
           <Discover
             key={me.id}
             v={v}
@@ -290,6 +345,7 @@ export default function Page() {
           />
         ) : (
           <Gigs
+            focusId={focusId}
             key={me.id + revision}
             v={v}
             now={now}
@@ -325,11 +381,6 @@ export default function Page() {
           <Book p={selected} send={send} />
         ) : null}
       </dialog>
-      {loading && (
-        <div className="loading" role="status">
-          Saving…
-        </div>
-      )}
-    </>
+    </Pending.Provider>
   );
 }

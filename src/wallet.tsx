@@ -1,4 +1,5 @@
-import { Heading, Lines } from "./studio";
+import { usePending } from "./pending";
+import { Heading, Lines } from "./shared";
 import { Download, Plus, ChevronRight, Banknote } from "lucide-react";
 import { useState } from "react";
 import {
@@ -30,6 +31,7 @@ export function Wallet({
   send: Send;
   jump: (id: string) => void;
 }) {
+  const pending = usePending();
   const funds = balances(v.jobs, v.me, v.cash, now);
   const [form, set] = useState(""),
     [filter, choose] = useState("All");
@@ -149,11 +151,15 @@ export function Wallet({
           <p>Available to spend</p>
           <h2>{money(funds.available)}</h2>
           <div className="buttons">
-            <button onClick={() => set("Top up")}>
+            <button aria-busy={pending("Top up")} onClick={() => set("Top up")}>
               <Plus size={16} />
               Top up
             </button>
-            <button disabled={!funds.available} onClick={() => set("Cash out")}>
+            <button
+              disabled={!funds.available}
+              aria-busy={pending("Cash out")}
+              onClick={() => set("Cash out")}
+            >
               <ArrowUpRight size={16} />
               Cash out
             </button>
@@ -234,12 +240,16 @@ export function Wallet({
             <div className="buttons">
               <button
                 className="primary"
+                aria-busy={pending("Confirm payout", c.request)}
+                disabled={pending("Confirm payout", c.request)}
                 onClick={() => send("Confirm payout", c.request)}
               >
                 Confirm payout
               </button>
               <button
                 className="outline"
+                aria-busy={pending("Cancel payout", c.request)}
+                disabled={pending("Cancel payout", c.request)}
                 onClick={() => send("Cancel payout", c.request)}
               >
                 Cancel payout
@@ -314,6 +324,8 @@ export function Wallet({
               </div>
               <button
                 className="primary"
+                aria-busy={pending("Withdraw", g.id)}
+                disabled={pending("Withdraw", g.id)}
                 onClick={() => send("Withdraw", g.id)}
               >
                 Withdraw
