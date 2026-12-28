@@ -1,5 +1,7 @@
 # g2p · Gig to Pay
 
+**[Try g2p live](https://g2p-lmbdwm.amplify.app/)** · Hosted on AWS Amplify
+
 A web marketplace for customers and independent professionals in Nigeria. Find help on a street map or in a list by district or browser location, agree an hourly rate and a spending cap, fund a simulated booking, then follow the same job through travel, start confirmation, receipt and earnings. Demo visitors can try both roles without signing up.
 
 ## License
@@ -29,7 +31,7 @@ Run `npm run check`, `npm run lint`, `npm test`, `npm run build`, `npm audit` an
 
 ## Release status
 
-[Verified Amplify preview](https://preview-73kh--g2p.amplify.app). No production release or submission yet. Identity checks, disbursements and refunds are simulations. Use fictional job data. Paystack test integration has no external validation. No government ID, bank account collection, arbitrary file uploads, real dispatch, external notifications or staff resolution. Location uses a small district directory and optional coarse service pins. The street map uses Leaflet and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No street geocoder. Server reads a whole marketplace under a lock. This needs hardening before a large pilot.
+Identity checks, disbursements and refunds are simulations. Use fictional job data. Paystack test integration has no external validation. No government ID, bank account collection, arbitrary file uploads, real dispatch, external notifications or staff resolution. Location uses a small district directory and optional coarse service pins. The street map uses Leaflet and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No street geocoder. Server reads a whole marketplace under a lock. This needs hardening before a large pilot.
 
 ## Try a booking with both roles
 
