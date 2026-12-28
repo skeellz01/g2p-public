@@ -24,3 +24,5 @@ next-env.d.ts
 *.jks
 id_rsa
 id_ed25519
+
+/g2p-demo-kit/

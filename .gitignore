@@ -31,3 +31,5 @@ id_ed25519
 /docs/hackathon/*
 !/docs/hackathon/skill-installation.md
 /docs/reference-analysis.md
+
+/g2p-demo-kit/
