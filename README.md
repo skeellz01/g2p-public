@@ -2,9 +2,15 @@
 
 A web marketplace for customers and independent professionals in Nigeria. Find help on a street map or in a list by district or browser location, agree an hourly rate and a spending cap, fund a simulated booking, then follow the same job through travel, start confirmation, receipt and earnings. Demo visitors can try both roles without signing up.
 
+## License
+
+The original g2p code is licensed under the [GNU Affero General Public License version 3 only](LICENSE) (`AGPL-3.0-only`). Third-party dependencies and assets retain their respective licenses.
+
+If you modify g2p and let people interact with your version over a network, prominently offer those users free access to the corresponding source for that version. See section 13 of the license.
+
 ## Run locally
 
-Use Node 24, npm, a running Docker engine and an AWS CLI v2 that passes `aws amplifygen3 help`. Verified with CLI 2.44.8. Read AGENTS.md for development. In this workspace only, if your system CLI lacks Gen 3, run `export PATH="$PWD/.local-tools/cli/aws-cli.pkg/Payload/aws-cli:$PATH"`.
+Use Node 24, npm, a running Docker engine and an AWS CLI v2 that passes `aws amplifygen3 help`. Verified with CLI 2.44.8. Read AGENTS.md for development.
 
 ```sh
 npm ci
@@ -23,7 +29,7 @@ Run `npm run check`, `npm run lint`, `npm test`, `npm run build`, `npm audit` an
 
 ## Release status
 
-[Verified Amplify preview](https://preview-73kh--g2p.amplify.app). No production release, license or submission yet. Identity checks, disbursements and refunds are simulations. Use fictional job data. Paystack test integration has no external validation. No government ID, bank account collection, arbitrary file uploads, real dispatch, external notifications or staff resolution. Location uses a small district directory and optional coarse service pins. The street map uses Leaflet and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No street geocoder. Server reads a whole marketplace under a lock. This needs hardening before a large pilot.
+[Verified Amplify preview](https://preview-73kh--g2p.amplify.app). No production release or submission yet. Identity checks, disbursements and refunds are simulations. Use fictional job data. Paystack test integration has no external validation. No government ID, bank account collection, arbitrary file uploads, real dispatch, external notifications or staff resolution. Location uses a small district directory and optional coarse service pins. The street map uses Leaflet and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No street geocoder. Server reads a whole marketplace under a lock. This needs hardening before a large pilot.
 
 ## Try a booking with both roles
 

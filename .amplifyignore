@@ -13,3 +13,14 @@ AGENTS.md
 README.md
 *.tsbuildinfo
 next-env.d.ts
+.aws/
+.ssh/
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa
+id_ed25519

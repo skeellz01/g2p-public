@@ -1,6 +1,7 @@
 {
   "name": "g2p",
   "private": true,
+  "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
